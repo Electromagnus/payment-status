@@ -67,6 +67,7 @@ const STORAGE_KEY_PRIORITY = 'payment-priority'
 const STORAGE_KEY_UPDATED = 'payment-last-updated'
 const STORAGE_KEY_EMERGENCY = 'payment-emergency'
 const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD || '1234'
+const BASE_PATH = import.meta.env.BASE_URL
 
 function App() {
   const [isAdmin, setIsAdmin] = useState(false)
@@ -278,7 +279,7 @@ function App() {
         <div className="max-w-7xl mx-auto">
           <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 sm:mb-8">
             <div className="flex items-center gap-4">
-              <img src="/icons/VEGAS_NOVA_LOGO.svg" alt="Vegas Nova" className="h-8 sm:h-10" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} />
+              <img src={`${BASE_PATH}icons/VEGAS_NOVA_LOGO.svg`} alt="Vegas Nova" className="h-8 sm:h-10" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} />
               <div>
                 <h1 className="text-xl sm:text-2xl font-bold text-white">Payment Status</h1>
                 <p className="text-white/50 mt-0.5 text-xs sm:text-sm">Real-time payment provider status by region</p>
@@ -413,7 +414,7 @@ function App() {
                           {prio && <span className="absolute top-2 left-2 text-yellow-400 text-sm">⭐</span>}
                           <div className={`absolute top-2 right-2 w-2.5 sm:w-3 h-2.5 sm:h-3 rounded-full ${statusDots[st]}`} />
                           <div className={`w-14 sm:w-16 h-8 sm:h-10 flex items-center justify-center ${st === 'unavailable' ? 'opacity-40 grayscale' : ''}`}>
-                            <img src={`/icons/${provider.icon}`} alt={provider.name} className="max-w-full max-h-full object-contain" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; (e.target as HTMLImageElement).parentElement!.innerHTML = `<span class=\"text-xs sm:text-sm font-medium text-white/70\">${provider.name}</span>` }} />
+                            <img src={`${BASE_PATH}icons/${provider.icon}`} alt={provider.name} className="max-w-full max-h-full object-contain" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; (e.target as HTMLImageElement).parentElement!.innerHTML = `<span class=\"text-xs sm:text-sm font-medium text-white/70\">${provider.name}</span>` }} />
                           </div>
                           <span className="text-xs sm:text-sm font-medium text-white/70 mt-1.5 sm:mt-2 text-center">{provider.name}</span>
                           {st === 'issues' && <span className="text-[10px] sm:text-xs text-amber-400 mt-0.5 sm:mt-1">Known issues</span>}
@@ -439,7 +440,7 @@ function App() {
       <div className="max-w-7xl mx-auto">
         <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 sm:mb-8">
           <div className="flex items-center gap-3 sm:gap-4">
-            <img src="/icons/VEGAS_NOVA_LOGO.svg" alt="Vegas Nova" className="h-8 sm:h-10" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} />
+            <img src={`${BASE_PATH}icons/VEGAS_NOVA_LOGO.svg`} alt="Vegas Nova" className="h-8 sm:h-10" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} />
             <div>
               <h1 className="text-2xl sm:text-3xl font-bold text-white">Admin</h1>
               <p className="text-white/50 mt-0.5 sm:mt-1 text-sm sm:text-base">Manage payment providers</p>
@@ -510,7 +511,7 @@ function App() {
                 >
                   {hasPriority && <span className="absolute top-1 left-1 sm:top-2 sm:left-2 text-yellow-400 text-xs">⭐</span>}
                   <div className="w-14 sm:w-16 h-8 sm:h-10 flex items-center justify-center mb-1 sm:mb-2">
-                    <img src={`/icons/${provider.icon}`} alt={provider.name} className="max-w-full max-h-full object-contain" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} />
+                    <img src={`${BASE_PATH}icons/${provider.icon}`} alt={provider.name} className="max-w-full max-h-full object-contain" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} />
                   </div>
                   <span className="text-xs sm:text-sm text-white/70 text-center">{provider.name}</span>
                   <span className="text-[10px] sm:text-xs text-white/40 mt-0.5 sm:mt-1">{provider.regions.length} regions</span>
@@ -570,7 +571,7 @@ function App() {
                       return (
                         <div key={provider.id} className="flex items-center justify-between gap-3 py-2 border-t border-white/5">
                           <div className="flex items-center gap-2">
-                            <img src={`/icons/${provider.icon}`} alt={provider.name} className="h-5 object-contain" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} />
+                            <img src={`${BASE_PATH}icons/${provider.icon}`} alt={provider.name} className="h-5 object-contain" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} />
                             <span className="text-white text-xs sm:text-sm">{provider.name}</span>
                           </div>
                           <div className="flex items-center gap-2">
